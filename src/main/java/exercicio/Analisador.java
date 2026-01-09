@@ -4,17 +4,28 @@ import java.io.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ContadorDePalavras {
+public class Analisador {
     static void main(String[] args) {
-        int palavras  = contarRegex(lerTexto("src/main/java/exercicio/texto.txt"), wordRegex());
-        int caracteres = contarRegex(lerTexto("src/main/java/exercicio/texto.txt"), charRegex());
-        int linhas = contarRegex(lerTexto("src/main/java/exercicio/texto.txt"), linesRegex());
+        analisador("src/main/java/exercicio/texto.txt");
+    }
 
+    public static void analisador(String path){
+        int palavras  = contadorRegex(lerTexto(path), wordRegex());
+        int caracteres = contadorRegex(lerTexto(path), charRegex());
+        int linhas = contadorRegex(lerTexto(path), linesRegex());
+        int numeros = contadorRegex(lerTexto(path), numsRegex());
+        int espacos = contadorRegex(lerTexto(path), spaceRegex());
+
+        System.out.println("==============TEXTO ANALISADO==============");
         System.out.println("Palavras: " + palavras);
         System.out.println("Caracteres: " + caracteres);
         System.out.println("Linhas: " + (linhas + 1));
+        System.out.println("numeros: " + numeros);
+        System.out.println("espaços: " + espacos);
+        System.out.println("===========================================");
     }
 
+    //Lê o texto e o transforma em uma String, deve ser usado como parâmetro para o contadorRegex
     public static String lerTexto(String path) {
         File file = new File (path);
         try {
@@ -27,7 +38,7 @@ public class ContadorDePalavras {
         return "";
     }
 
-    public static int contarRegex(String texto, String regex) {
+    public static int contadorRegex(String texto, String regex) {
         int contador = 0;
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(texto);
@@ -50,6 +61,16 @@ public class ContadorDePalavras {
 
     public static String linesRegex(){
         String regex =  "\\n";
+        return regex;
+    }
+
+    public static String numsRegex(){
+        String regex = "[+-]?\\d+([.,]\\d+)?"; // captura numeros inteiros e com ponto(.) ou virgula(,)
+        return regex;
+    }
+
+    public static String spaceRegex(){
+        String regex = "\\s+";
         return regex;
     }
 
